@@ -1,46 +1,51 @@
 <img width="965" alt="Screen Shot 2022-07-06 at 2 28 19 PM" src="https://user-images.githubusercontent.com/96637410/177646651-2cd71962-95df-4229-bbad-802271db20de.png">
 
 
-// Creating tables
-Table User {
-  id int [pk, increment] // auto-increment
-  full_name varchar
-  emial varchar
-  hashed_password varchar
-  verified boolean
-  follower int
-}
+## Users
 
-Table Post {
-  id int [pk]
-  user_id integer
-  creation date
-  likes integer
-  content text
- }
+| Column Name     | Data Type | Details          |
+| --------------- | --------- | ---------------- |
+| id              | integer   | primary key      |
+| first_name      | string    | not null         |
+| email           | string    | not null, unique |
+| hashed_password | binary    | not null         |
+| verified        | boolean   |                  |
+| follower        | integer   |                  |
 
-Table Comment {
-  id int [pk]
-  user_id int
-  post_id int
-  creation data
-  comment text
-}
+## Post
 
-Table CommentLike {
-  user_id int
-  comment_id int
-  
-}
+| Column Name | Data Type | Details     |
+| ----------- | --------- | ----------- |
+| id          | integer   | primary key |
+| user_id     | integer   | not null    |
+| creation    | date      |             |
+| likes       | integer   |             |
+| content     | text      |             |
 
-Table Following {
-  
-  following int
-  follower int
-  
-  
-  
-}
+
+## Comment
+
+| Column Name | Data Type | Details     |
+| ----------- | --------- | ----------- |
+| id          | integer   | primary key |
+| user_id     | integer   | foreign key |
+| creation    | date      |             |
+| content     | text      |             |
+
+
+## Following
+
+| Column Name | Data Type | Details                 |
+| ----------- | --------- | ----------------------- |
+| following   | integer   |                         |
+| follower    | integer   |                         |
+
+## CommentLike
+
+| Column Name | Data Type | Details                 |
+| ----------- | --------- | ----------------------- |
+| user_id     | integer   |                         |
+| comment_id  | integer   |                         |
 // Creating references
 // You can also define relaionship separately
 // > many-to-one; < one-to-many; - one-to-one
